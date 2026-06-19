@@ -1,0 +1,18 @@
+# Exclude compiled CV
+cv.pdf
+*.pdf
+
+# Python artifacts (WeasyPrint cache/etc)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS specific files
+.DS_Store
+Thumbs.db
+
+# Node dependencies
+node_modules/
+dist/

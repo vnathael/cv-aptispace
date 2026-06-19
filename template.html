@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>$title$ - $author$</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cv-container">
+    <aside id="sidebar">
+      <header class="sidebar-header">
+        <h1 class="author-name">$author$</h1>
+        <p class="job-title">$title$</p>
+      </header>
+      
+      <section class="sidebar-section contact-info">
+        <h2>Contact</h2>
+        <ul>
+          <li><strong>Âge :</strong> $age$</li>
+          <li><strong>Tél :</strong> $phone$</li>
+          <li><strong>Email :</strong> <a href="mailto:$email$">$email$</a></li>
+          <li><strong>Adresse :</strong> $address$</li>
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Compétences</h2>
+        <ul class="skills-list">
+          $for(skills)$
+          <li>$skills$</li>
+          $endfor$
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Savoir-être</h2>
+        <ul class="softskills-list">
+          $for(softskills)$
+          <li>$softskills$</li>
+          $endfor$
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Langues</h2>
+        <ul class="languages-list">
+          $for(languages)$
+          <li><strong>$languages.name$ :</strong> $languages.level$</li>
+          $endfor$
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Intérêts</h2>
+        <ul class="interests-list">
+          $for(interests)$
+          <li>$interests$</li>
+          $endfor$
+        </ul>
+      </section>
+    </aside>
+
+    <main id="main-content">
+      $body$
+    </main>
+  </div>
+</body>
+</html>

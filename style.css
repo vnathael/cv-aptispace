@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors */
+  --primary-color: #3182ce;
+  --secondary-color: #1a3a5c;
+  --text-color: #2d3748;
+  --bg-color: #ffffff;
+  
+  /* Fonts */
+  --font-main: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  
+  /* Spacing Unit and Spacings (reduced for 1-page fit) */
+  --spacing-unit: 0.75rem;
+  --spacing-xs: 0.15rem;
+  --spacing-sm: 0.35rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1.1rem;
+  --spacing-xl: 1.5rem;
+
+  /* Page Margins & Sizes */
+  --page-size: A4;
+  --page-margin: 2cm;
+  --page-height: 257mm; /* 297mm - 40mm margins */
+
+  /* Widths */
+  --sidebar-width: 35%;
+  --main-width: 65%;
+
+  /* Font Weights */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Font Sizes (optimized for compactness) */
+  --fs-xs: 0.65rem;
+  --fs-sm: 0.75rem;
+  --fs-md: 0.85rem;
+  --fs-lg: 1.0rem;
+  --fs-xl: 1.3rem;
+  
+  /* Line Heights */
+  --lh-body: 1.25;
+  --lh-heading: 1.15;
+
+  /* Border & List Styles */
+  --border-width: 1px;
+  --border-style: solid;
+  --list-style-none: none;
+  --sidebar-text: #ffffff;
+  --sidebar-text-muted: #cbd5e0;
+  --box-sizing-border-box: border-box;
+}
+
+@page {
+  size: var(--page-size);
+  margin: var(--page-margin);
+}
+
+/* Base resets */
+body {
+  font-family: var(--font-main);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: var(--lh-body);
+  margin: 0;
+  padding: 0;
+}
+
+/* Outer layout */
+#cv-container {
+  display: flex;
+  flex-direction: row;
+  min-height: var(--page-height);
+}
+
+/* Sidebar layout */
+#sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--secondary-color);
+  color: var(--sidebar-text);
+  padding: var(--spacing-md);
+  box-sizing: var(--box-sizing-border-box);
+}
+
+.sidebar-header {
+  margin-bottom: var(--spacing-lg);
+}
+
+.author-name {
+  font-family: var(--font-heading);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--sidebar-text);
+  margin: 0;
+  line-height: var(--lh-heading);
+}
+
+.job-title {
+  font-size: var(--fs-md);
+  color: var(--sidebar-text-muted);
+  margin-top: var(--spacing-xs);
+  margin-bottom: 0;
+  font-weight: var(--fw-medium);
+}
+
+.sidebar-section {
+  margin-bottom: var(--spacing-lg);
+  page-break-inside: avoid;
+}
+
+#sidebar h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  color: var(--sidebar-text);
+  border-bottom: var(--border-width) var(--border-style) var(--sidebar-text-muted);
+  padding-bottom: var(--spacing-xs);
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+}
+
+#sidebar ul {
+  list-style: var(--list-style-none);
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar li {
+  font-size: var(--fs-sm);
+  margin-bottom: var(--spacing-sm);
+  color: var(--sidebar-text-muted);
+}
+
+#sidebar a {
+  color: var(--sidebar-text);
+  text-decoration: none;
+}
+
+/* Main column layout */
+#main-content {
+  width: var(--main-width);
+  padding-left: var(--spacing-md);
+  box-sizing: var(--box-sizing-border-box);
+}
+
+#main-content h1 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--secondary-color);
+  border-bottom: var(--border-width) var(--border-style) var(--border-color);
+  padding-bottom: var(--spacing-xs);
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  page-break-inside: avoid;
+}
+
+#main-content h1:first-of-type {
+  margin-top: 0;
+}
+
+#main-content h2 {
+  font-family: var(--font-heading);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-semibold);
+  color: var(--secondary-color);
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-xs);
+  page-break-inside: avoid;
+}
+
+#main-content h2 + p {
+  margin-top: 0;
+  color: var(--primary-color);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+#main-content p {
+  font-size: var(--fs-sm);
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+}
+
+#main-content ul {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+  padding-left: var(--spacing-md);
+}
+
+#main-content li {
+  font-size: var(--fs-sm);
+  margin-bottom: var(--spacing-xs);
+}
+
+#main-content strong {
+  font-weight: var(--fw-semibold);
+}
+
+/* Page break rules for WeasyPrint */
+.sidebar-section,
+#main-content section,
+#main-content h1,
+#main-content h2,
+#main-content li {
+  page-break-inside: avoid;
+}
